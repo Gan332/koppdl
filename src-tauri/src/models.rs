@@ -22,4 +22,5 @@ pub struct SearchResult {
     pub source: String,
     pub query: String,
     pub total: usize,
+    pub error: Option<String>,
 }

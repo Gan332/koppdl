@@ -1,7 +1,8 @@
-use anyhow::Result;
+use anyhow::{Result, Context};
 use crate::models::{SearchResult, Track};
 use regex::Regex;
 use scraper::{Html, Selector};
+use log::{info, warn, error};
 
 pub struct MelonSearch {
     client: reqwest::Client,
@@ -11,26 +12,54 @@ impl MelonSearch {
     pub fn new() -> Self {
         let client = reqwest::Client::builder()
             .user_agent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+            .timeout(std::time::Duration::from_secs(15))
             .build()
             .unwrap();
         Self { client }
     }
 
     pub async fn search(&self, query: &str, limit: usize) -> Result<SearchResult> {
+        info!("[Melon] Starting search for: '{}'", query);
+        
         let url = format!(
             "https://www.melon.com/search/song/index.htm?q={}&section=song&sortGubu=D&sortGubuValue=1",
             urlencode(query)
         );
 
-        let resp = self.client.get(&url).send().await?;
-        let html = resp.text().await?;
+        let resp = self.client
+            .get(&url)
+            .send()
+            .await
+            .with_context(|| format!("[Melon] HTTP request failed for query: {}", query))?;
+        
+        let status = resp.status();
+        info!("[Melon] Response status: {}", status);
+        
+        if !status.is_success() {
+            error!("[Melon] Non-success status code: {}", status);
+        Ok(SearchResult {
+            total: 0,
+            tracks: vec![],
+            source: "Melon".into(),
+            query: query.into(),
+            error: Some(format!("Failed with status code: {}", status)),
+        })
+        }
+        
+        let html = resp.text().await
+            .with_context(|| "[Melon] Failed to read response body")?;
+        
+        info!("[Melon] Received {} bytes", html.len());
+        
         let tracks = self.parse(&html, limit);
+        info!("[Melon] Parsed {} tracks", tracks.len());
 
         Ok(SearchResult {
             total: tracks.len(),
             tracks,
             source: "Melon".into(),
             query: query.into(),
+            error: None,
         })
     }
 
@@ -91,6 +120,11 @@ impl MelonSearch {
             });
             idx += 1;
         }
+        
+        if tracks.is_empty() {
+            warn!("[Melon] No tracks found. HTML selectors may need updating.");
+        }
+        
         tracks
     }
 }

@@ -1,6 +1,7 @@
-use anyhow::Result;
+use anyhow::{Result, Context};
 use crate::models::{SearchResult, Track};
 use scraper::{Html, Selector};
+use log::{info, warn, error};
 
 pub struct GenieSearch {
     client: reqwest::Client,
@@ -10,26 +11,54 @@ impl GenieSearch {
     pub fn new() -> Self {
         let client = reqwest::Client::builder()
             .user_agent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+            .timeout(std::time::Duration::from_secs(15))
             .build()
             .unwrap();
         Self { client }
     }
 
     pub async fn search(&self, query: &str, limit: usize) -> Result<SearchResult> {
+        info!("[Genie] Starting search for: '{}'", query);
+        
         let url = format!(
             "https://www.genie.co.kr/search/searchSong?query={}",
             urlencode(query)
         );
 
-        let resp = self.client.get(&url).send().await?;
-        let html = resp.text().await?;
+        let resp = self.client
+            .get(&url)
+            .send()
+            .await
+            .with_context(|| format!("[Genie] HTTP request failed for query: {}", query))?;
+        
+        let status = resp.status();
+        info!("[Genie] Response status: {}", status);
+        
+        if !status.is_success() {
+            error!("[Genie] Non-success status code: {}", status);
+        return Ok(SearchResult {
+            total: 0,
+            tracks: vec![],
+            source: "Genie".into(),
+            query: query.into(),
+            error: Some(format!("Failed with status code: {}", status)),
+        });
+        }
+        
+        let html = resp.text().await
+            .with_context(|| "[Genie] Failed to read response body")?;
+        
+        info!("[Genie] Received {} bytes", html.len());
+        
         let tracks = self.parse(&html, limit);
+        info!("[Genie] Parsed {} tracks", tracks.len());
 
         Ok(SearchResult {
             total: tracks.len(),
             tracks,
             source: "Genie".into(),
             query: query.into(),
+            error: None,
         })
     }
 
@@ -78,6 +107,11 @@ impl GenieSearch {
             });
             idx += 1;
         }
+        
+        if tracks.is_empty() {
+            warn!("[Genie] No tracks found. HTML selectors may need updating.");
+        }
+        
         tracks
     }
 }

@@ -3,6 +3,25 @@ const { invoke, listen } = window.__TAURI__;
 let currentSource = 'all';
 let allResults = [];
 let downloadQueue = [];
+let currentError = null;
+
+// Error toast system
+function showError(message, duration = 3000) {
+  currentError = message;
+  const toast = document.getElementById('error-toast');
+  toast.textContent = message;
+  toast.classList.remove('hidden');
+  setTimeout(() => {
+    toast.classList.add('hidden');
+    currentError = null;
+  }, duration);
+}
+
+function hideError() {
+  const toast = document.getElementById('error-toast');
+  toast.classList.add('hidden');
+  currentError = null;
+}
 
 function updateClock() {
   const now = new Date();
@@ -46,23 +65,45 @@ document.querySelectorAll('.source-filter .pill').forEach(pill => {
 
 async function doSearch() {
   const query = searchInput.value.trim();
-  if (!query) return;
+  if (!query) {
+    showError('Please enter a search query');
+    return;
+  }
+
+  if (query.length < 2) {
+    showError('Search query must be at least 2 characters');
+    return;
+  }
 
   loadingOverlay.classList.remove('hidden');
 
   try {
     const source = currentSource === 'all' ? null : currentSource;
     allResults = await invoke('search', { query, source, limit: 20 });
+    
+    const totalResults = allResults.reduce((sum, r) => sum + r.tracks.length, 0);
+    if (totalResults === 0) {
+      showError('No results found. Try a different search.');
+      document.getElementById('empty-text').textContent = 'No results found';
+      document.getElementById('empty-sub').textContent = 'Try a different search query or source';
+    } else {
+      document.getElementById('empty-text').textContent = 'Search for K-Pop music';
+      document.getElementById('empty-sub').textContent = 'Find songs from Melon, Genie, Bugs';
+    }
+    
     renderResults();
   } catch (e) {
-    console.error('Search failed:', e);
+    const errorMsg = e.message || e.toString();
+    console.error('Search failed:', errorMsg);
+    showError(`Search failed: ${errorMsg}`);
+    renderResults();
   } finally {
     loadingOverlay.classList.add('hidden');
   }
 }
 
 function renderResults() {
-  if (allResults.length === 0 || allResults.every(r => r.tracks.length === 0)) {
+  if (allResults.length === 0 || allResults.every(r => r.tracks.length === 0 && !r.error)) {
     resultsContainer.innerHTML = '';
     emptyState.classList.remove('hidden');
     return;
@@ -73,7 +114,7 @@ function renderResults() {
   let globalIdx = 0;
 
   allResults.forEach(result => {
-    if (result.tracks.length === 0) return;
+    if (result.tracks.length === 0 && !result.error) return;
 
     const srcClass = result.source.toLowerCase();
     html += `<div class="source-section">
@@ -81,6 +122,10 @@ function renderResults() {
         <span class="source-badge ${srcClass}">${result.source}</span>
         <span class="source-count">${result.tracks.length} results</span>
       </div>`;
+
+    if (result.error) {
+      html += `<div class="source-error">${esc(result.source)} search failed</div>`;
+    }
 
     result.tracks.forEach(track => {
       const inQueue = downloadQueue.find(d => d.idx === globalIdx);
@@ -143,7 +188,10 @@ function renderDownloadBtn(idx, inQueue) {
 
 async function startDownload(idx) {
   const existing = downloadQueue.find(d => d.idx === idx);
-  if (existing) return;
+  if (existing) {
+    showError('Track is already being downloaded');
+    return;
+  }
 
   const item = { idx, downloading: true, progress: 0, completed: false, error: null };
   downloadQueue.push(item);
@@ -158,9 +206,13 @@ async function startDownload(idx) {
     item.completed = true;
     item.downloading = false;
     item.path = result;
+    showError('Download completed', 2000);
   } catch (e) {
-    item.error = e;
+    const errorMsg = e.message || e.toString();
+    console.error('Download failed:', errorMsg);
+    item.error = errorMsg;
     item.downloading = false;
+    showError(`Download failed: ${errorMsg}`);
   }
 
   renderResults();
@@ -172,22 +224,27 @@ function renderDownloads() {
   if (active.length === 0) {
     downloadsEmpty.classList.remove('hidden');
     downloadsList.innerHTML = '';
+    document.getElementById('downloads-header').classList.add('hidden');
+    updateDownloadBadge();
     return;
   }
   downloadsEmpty.classList.add('hidden');
 
+  const hasCompleted = downloadQueue.some(d => d.completed);
+  document.getElementById('downloads-header').classList.toggle('hidden', !hasCompleted);
+
   let html = '';
-  downloadQueue.forEach(d => {
+  downloadQueue.forEach((d, queueIdx) => {
     const result = allResults.flatMap(r => r.tracks);
     const track = result[d.idx];
     if (!track) return;
 
     const statusClass = d.completed ? 'completed' : (d.error ? 'error' : '');
-    const statusText = d.completed ? 'Completed' : (d.error ? 'Failed' : `${d.progress}%`);
+    const statusText = d.completed ? 'Completed' : (d.error ? d.error : `${d.progress}%`);
     const fillClass = d.completed ? 'completed' : '';
     const fillWidth = d.completed ? '100' : d.progress;
 
-    html += `<div class="download-item">
+    html += `<div class="download-item ${statusClass}">
       <div class="track-cover">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
@@ -199,10 +256,78 @@ function renderDownloads() {
         <div class="download-status ${statusClass}">${statusText}</div>
         ${!d.completed && !d.error ? `<div class="progress-bar-track"><div class="progress-bar-fill ${fillClass}" style="width:${fillWidth}%"></div></div>` : ''}
       </div>
+      ${d.error ? `<button class="btn-retry" data-queue-idx="${queueIdx}" title="Retry">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 4v6h6"/><path d="M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/>
+        </svg>
+      </button>` : ''}
     </div>`;
   });
 
   downloadsList.innerHTML = html;
+
+  downloadsList.querySelectorAll('.btn-retry').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const queueIdx = parseInt(btn.dataset.queueIdx);
+      retryDownload(queueIdx);
+    });
+  });
+
+  updateDownloadBadge();
+}
+
+function updateDownloadBadge() {
+  const activeCount = downloadQueue.filter(d => d.downloading).length;
+  const badge = document.getElementById('download-badge');
+  if (activeCount > 0) {
+    badge.textContent = activeCount;
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+}
+
+function clearCompleted() {
+  downloadQueue = downloadQueue.filter(d => d.downloading || d.error);
+  renderDownloads();
+  renderResults();
+}
+
+function retryDownload(queueIdx) {
+  const item = downloadQueue[queueIdx];
+  if (!item || item.downloading || item.completed) return;
+  
+  item.downloading = true;
+  item.error = null;
+  item.progress = 0;
+  
+  renderResults();
+  renderDownloads();
+
+  const idx = item.idx;
+  
+  (async () => {
+    try {
+      const outputDir = document.getElementById('output-dir').textContent !== '~/Music/kpop-dl'
+        ? document.getElementById('output-dir').textContent
+        : null;
+      const result = await invoke('download_track', { index: idx, outputDir });
+      item.completed = true;
+      item.downloading = false;
+      item.path = result;
+      showError('Download completed', 2000);
+    } catch (e) {
+      const errorMsg = e.message || e.toString();
+      console.error('Retry failed:', errorMsg);
+      item.error = errorMsg;
+      item.downloading = false;
+      showError(`Retry failed: ${errorMsg}`);
+    }
+    
+    renderResults();
+    renderDownloads();
+  })();
 }
 
 function switchTab(name) {

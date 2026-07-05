@@ -20,20 +20,19 @@ fn emit_download_progress(downloaded: u64, total: u64, pct: u8) -> Result<(), ta
 }
 
 use std::sync::Mutex;
-use once_cell::sync::OnceLock;
+use once_cell::sync::OnceCell;
 
 struct AppState {
     app: AppHandle,
     cached_tracks: Mutex<Vec<Track>>,
 }
 
-static STATE: OnceLock<AppState> = OnceLock::new();
+static STATE: OnceCell<AppState> = OnceCell::new();
 
 #[tauri::command]
 async fn search(query: String, source: Option<String>, limit: Option<usize>) -> Result<Vec<SearchResult>, String> {
     let limit = limit.unwrap_or(20);
     let results = if let Some(src) = source {
-        search_source(&query, &src, limit).await.map_err(|e| e.to_string())?;
         vec![search_source(&query, &src, limit).await.map_err(|e| e.to_string())?]
     } else {
         search_all(&query, limit).await
@@ -81,7 +80,12 @@ async fn download_track(index: usize, output_dir: Option<String>) -> Result<Stri
         return Err("No URL available for this track".into());
     };
 
-    Downloader::new().download(url, &filepath).await.map_err(|e| e.to_string())?;
+    let downloader = Downloader::new();
+    
+    downloader.verify_url(url).await
+        .map_err(|e| format!("URL verification failed: {}. The track may not be downloadable.", e))?;
+
+    downloader.download(url, &filepath).await.map_err(|e| e.to_string())?;
     Ok(filepath.to_string_lossy().to_string())
 }
 
@@ -94,6 +98,9 @@ async fn choose_directory(app: AppHandle) -> Option<String> {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info"))
+        .init();
+    
     tauri::Builder::default()
         .plugin(tauri_plugin_shell::init())
         .plugin(tauri_plugin_dialog::init())
