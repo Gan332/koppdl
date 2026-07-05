@@ -1,0 +1,594 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --ios-bg: #f2f2f7;
+  --ios-card: #ffffff;
+  --ios-blue: #007aff;
+  --ios-green: #34c759;
+  --ios-red: #ff3b30;
+  --ios-orange: #ff9500;
+  --ios-gray: #8e8e93;
+  --ios-gray2: #aeaeb2;
+  --ios-gray3: #c7c7cc;
+  --ios-gray4: #d1d1d6;
+  --ios-gray5: #e5e5ea;
+  --ios-gray6: #f2f2f7;
+  --ios-separator: rgba(60, 60, 67, 0.12);
+  --ios-label: #000000;
+  --ios-secondary: #3c3c43;
+  --ios-tertiary: rgba(60, 60, 67, 0.3);
+  --ios-radius: 12px;
+  --tab-height: 83px;
+  --status-height: 44px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  background: var(--ios-bg);
+  color: var(--ios-label);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: relative;
+}
+
+/* Status Bar */
+.status-bar {
+  height: var(--status-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px 0;
+  background: var(--ios-bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.status-bar .time {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.status-icons {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Large Title Bar */
+.large-title-bar {
+  padding: 0 20px 8px;
+  flex-shrink: 0;
+}
+
+.large-title {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0.37px;
+  line-height: 1.2;
+}
+
+/* Search Bar */
+.search-container {
+  padding: 0 16px 12px;
+  flex-shrink: 0;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: rgba(118, 118, 128, 0.12);
+  border-radius: 10px;
+  padding: 8px 12px;
+  gap: 6px;
+}
+
+.search-icon {
+  color: var(--ios-gray);
+  flex-shrink: 0;
+}
+
+.search-bar input {
+  flex: 1;
+  border: none;
+  background: none;
+  font-size: 17px;
+  outline: none;
+  color: var(--ios-label);
+  font-family: inherit;
+}
+
+.search-bar input::placeholder {
+  color: var(--ios-gray);
+}
+
+.search-clear {
+  background: var(--ios-gray2);
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  color: white;
+}
+
+.search-clear.hidden {
+  display: none;
+}
+
+/* Source Filter Pills */
+.source-filter {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  flex-shrink: 0;
+}
+
+.source-filter::-webkit-scrollbar {
+  display: none;
+}
+
+.pill {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  background: rgba(118, 118, 128, 0.12);
+  color: var(--ios-secondary);
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.pill.active {
+  background: var(--ios-blue);
+  color: white;
+}
+
+/* Results Container */
+.results-container {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 16px;
+  padding-bottom: calc(var(--tab-height) + var(--safe-bottom) + 10px);
+}
+
+/* Source Section */
+.source-section {
+  margin-bottom: 20px;
+}
+
+.source-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px 6px;
+}
+
+.source-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  letter-spacing: 0.5px;
+}
+
+.source-badge.melon { background: #00cd3c; }
+.source-badge.genie { background: #ff6a00; }
+.source-badge.bugs  { background: #ff1744; }
+
+.source-count {
+  font-size: 13px;
+  color: var(--ios-gray);
+  margin-left: auto;
+}
+
+/* Track Card */
+.track-card {
+  background: var(--ios-card);
+  border-radius: var(--ios-radius);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  gap: 12px;
+  box-shadow: 0 0.5px 0 var(--ios-separator);
+  transition: background 0.15s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.track-card:active {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.track-cover {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--ios-gray5), var(--ios-gray4));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.track-cover svg {
+  color: var(--ios-gray2);
+}
+
+.track-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-title {
+  font-size: 17px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.track-artist {
+  font-size: 15px;
+  color: var(--ios-gray);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.track-album {
+  font-size: 13px;
+  color: var(--ios-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.track-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.btn-download {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--ios-blue);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-download:active {
+  transform: scale(0.9);
+  background: #0056b3;
+}
+
+.btn-download.downloaded {
+  background: var(--ios-green);
+}
+
+.btn-download.downloading {
+  background: var(--ios-gray3);
+  pointer-events: none;
+}
+
+/* Progress ring */
+.progress-ring {
+  position: relative;
+  width: 36px;
+  height: 36px;
+}
+
+.progress-ring svg {
+  transform: rotate(-90deg);
+}
+
+.progress-ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+
+.progress-ring .bg {
+  stroke: rgba(0, 122, 255, 0.2);
+}
+
+.progress-ring .fg {
+  stroke: var(--ios-blue);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s ease;
+}
+
+.progress-ring .pct {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--ios-blue);
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.empty-state.hidden {
+  display: none;
+}
+
+.empty-icon {
+  color: var(--ios-gray3);
+  margin-bottom: 16px;
+}
+
+.empty-text {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ios-label);
+  margin-bottom: 6px;
+}
+
+.empty-sub {
+  font-size: 15px;
+  color: var(--ios-gray);
+  line-height: 1.4;
+}
+
+/* Tab Bar */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--tab-height);
+  background: rgba(249, 249, 249, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 0.5px solid var(--ios-separator);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  padding-top: 6px;
+  padding-bottom: var(--safe-bottom);
+  z-index: 200;
+}
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  color: var(--ios-gray);
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  min-width: 60px;
+  font-family: inherit;
+  letter-spacing: 0.1px;
+}
+
+.tab-item.active {
+  color: var(--ios-blue);
+}
+
+.tab-item svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Views */
+.view {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.view.active {
+  display: flex;
+}
+
+/* Downloads List */
+.downloads-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 16px;
+  padding-bottom: calc(var(--tab-height) + var(--safe-bottom) + 10px);
+}
+
+.download-item {
+  background: var(--ios-card);
+  border-radius: var(--ios-radius);
+  margin-bottom: 8px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.download-item .track-info {
+  flex: 1;
+}
+
+.download-status {
+  font-size: 13px;
+  color: var(--ios-blue);
+  font-weight: 500;
+}
+
+.download-status.completed {
+  color: var(--ios-green);
+}
+
+.download-status.error {
+  color: var(--ios-red);
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 4px;
+  background: var(--ios-gray5);
+  border-radius: 2px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--ios-blue);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.progress-bar-fill.completed {
+  background: var(--ios-green);
+}
+
+/* Settings */
+.settings-group {
+  background: var(--ios-card);
+  border-radius: var(--ios-radius);
+  margin: 0 16px 16px;
+  overflow: hidden;
+}
+
+.settings-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  min-height: 44px;
+  border-bottom: 0.5px solid var(--ios-separator);
+  cursor: pointer;
+}
+
+.settings-item:last-child {
+  border-bottom: none;
+}
+
+.settings-label {
+  font-size: 17px;
+  flex: 1;
+}
+
+.settings-value {
+  font-size: 17px;
+  color: var(--ios-gray);
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+
+.chevron {
+  color: var(--ios-gray3);
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+}
+
+.loading-overlay.hidden {
+  display: none;
+}
+
+.ios-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 0;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  #app {
+    max-width: 420px;
+    margin: 0 auto;
+    border-left: 0.5px solid var(--ios-separator);
+    border-right: 0.5px solid var(--ios-separator);
+  }
+  .tab-bar {
+    max-width: 420px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
