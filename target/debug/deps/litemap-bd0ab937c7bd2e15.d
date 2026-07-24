@@ -1,0 +1,8 @@
+D:\home\authenticator\cdisk\target\debug\deps\litemap-bd0ab937c7bd2e15.d: D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\litemap-0.8.2\src\lib.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\litemap-0.8.2\src\map.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\litemap-0.8.2\src\store\mod.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\litemap-0.8.2\src\store\slice_impl.rs
+
+D:\home\authenticator\cdisk\target\debug\deps\liblitemap-bd0ab937c7bd2e15.rmeta: D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\litemap-0.8.2\src\lib.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\litemap-0.8.2\src\map.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\litemap-0.8.2\src\store\mod.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\litemap-0.8.2\src\store\slice_impl.rs
+
+D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\litemap-0.8.2\src\lib.rs:
+D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\litemap-0.8.2\src\map.rs:
+D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\litemap-0.8.2\src\store\mod.rs:
+D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\litemap-0.8.2\src\store\slice_impl.rs:

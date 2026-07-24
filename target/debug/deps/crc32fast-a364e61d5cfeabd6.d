@@ -1,0 +1,10 @@
+D:\home\authenticator\cdisk\target\debug\deps\crc32fast-a364e61d5cfeabd6.d: D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\crc32fast-1.5.0\src\lib.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\crc32fast-1.5.0\src\baseline.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\crc32fast-1.5.0\src\combine.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\crc32fast-1.5.0\src\specialized\mod.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\crc32fast-1.5.0\src\table.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\crc32fast-1.5.0\src\specialized\pclmulqdq.rs
+
+D:\home\authenticator\cdisk\target\debug\deps\libcrc32fast-a364e61d5cfeabd6.rmeta: D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\crc32fast-1.5.0\src\lib.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\crc32fast-1.5.0\src\baseline.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\crc32fast-1.5.0\src\combine.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\crc32fast-1.5.0\src\specialized\mod.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\crc32fast-1.5.0\src\table.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\crc32fast-1.5.0\src\specialized\pclmulqdq.rs
+
+D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\crc32fast-1.5.0\src\lib.rs:
+D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\crc32fast-1.5.0\src\baseline.rs:
+D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\crc32fast-1.5.0\src\combine.rs:
+D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\crc32fast-1.5.0\src\specialized\mod.rs:
+D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\crc32fast-1.5.0\src\table.rs:
+D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\crc32fast-1.5.0\src\specialized\pclmulqdq.rs:

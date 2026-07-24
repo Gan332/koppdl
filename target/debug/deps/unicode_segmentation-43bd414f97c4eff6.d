@@ -1,0 +1,9 @@
+D:\home\authenticator\cdisk\target\debug\deps\unicode_segmentation-43bd414f97c4eff6.d: D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\unicode-segmentation-1.13.3\src\lib.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\unicode-segmentation-1.13.3\src\grapheme.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\unicode-segmentation-1.13.3\src\sentence.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\unicode-segmentation-1.13.3\src\word.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\unicode-segmentation-1.13.3\src\tables.rs
+
+D:\home\authenticator\cdisk\target\debug\deps\libunicode_segmentation-43bd414f97c4eff6.rmeta: D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\unicode-segmentation-1.13.3\src\lib.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\unicode-segmentation-1.13.3\src\grapheme.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\unicode-segmentation-1.13.3\src\sentence.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\unicode-segmentation-1.13.3\src\word.rs D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\unicode-segmentation-1.13.3\src\tables.rs
+
+D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\unicode-segmentation-1.13.3\src\lib.rs:
+D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\unicode-segmentation-1.13.3\src\grapheme.rs:
+D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\unicode-segmentation-1.13.3\src\sentence.rs:
+D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\unicode-segmentation-1.13.3\src\word.rs:
+D:\rust\.cargo\registry\src\mirrors.tuna.tsinghua.edu.cn-4dc01642fd091eda\unicode-segmentation-1.13.3\src\tables.rs:

@@ -1253,6 +1253,9 @@ impl DiskApp {
                     let selected_count = self.selected_clean_items.len();
                     ui.label(RichText::new(format!("已选择: {} 项", selected_count)).size(13.0).color(MiuixTheme::TEXT_SECONDARY));
                 });
+
+            });
+        });
     }
 
     /// 渲染设置页面
